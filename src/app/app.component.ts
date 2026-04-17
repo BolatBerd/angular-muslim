@@ -37,21 +37,6 @@ export class AppComponent {
     }
   ]
 
-  getImageRadiusClass(id: number): string {
-  switch (id) {
-    case 1:
-      return 'radius-top-left';
-    case 2:
-      return 'radius-top-right';
-    case 3:
-      return 'radius-bottom-left';
-    case 4:
-      return 'radius-bottom-right';
-    default:
-      return '';
-  }
-}
-
   tours: Collection<string> = new Collection<string>([
     'Поход в горы',
     'Прогулка по парку',

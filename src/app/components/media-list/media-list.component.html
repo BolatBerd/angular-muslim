@@ -1,0 +1,24 @@
+<div class="media-list">
+  @for (item of media$ | async; track item.id) {
+    <div class="media-item">
+      <h3>{{ item.title }}</h3>
+      @if (item.type === 'video') {
+        <video controls width="300">
+          <source [src]="item.url" type="video/mp4">
+          Ваш браузер не поддерживает видео.
+        </video>
+      }
+      @if (item.type === 'audio') {
+        <audio controls>
+          <source [src]="item.url" type="audio/mpeg">
+          Ваш браузер не поддерживает аудио.
+        </audio>
+      }
+      @if (item.type === 'pdf') {
+        <iframe [src]="item.url" width="300" height="400"></iframe>
+      }
+    </div>
+  } @empty {
+    <p>Нет материалов для этого столпа.</p>
+  }
+</div>

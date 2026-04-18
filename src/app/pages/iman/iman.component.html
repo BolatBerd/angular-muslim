@@ -1,0 +1,13 @@
+<div class="iman">
+  <h1>Столпы Имана</h1>
+  <div class="pillars">
+    @for (pillar of imanPillars$ | async; track pillar.id) {
+      <app-card
+        [title]="pillar.title"
+        [description]="pillar.description">
+      </app-card>
+    } @empty {
+      <p>Нет данных.</p>
+    }
+  </div>
+</div>

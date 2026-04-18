@@ -1,0 +1,18 @@
+<div class="home">
+  <h1>Добро пожаловать в обучение Исламу</h1>
+  <p>Ислам - это религия мира, милосердия и справедливости. Здесь вы можете узнать основы ислама для начинающих.</p>
+
+  <h2>5 Столпов Ислама</h2>
+  <div class="pillars">
+    @for (pillar of pillars$ | async; track pillar.id) {
+      <app-card
+        [title]="pillar.title"
+        [description]="pillar.shortDescription"
+        buttonText="Подробнее"
+        (buttonClick)="goToDetails(pillar.id)">
+      </app-card>
+    } @empty {
+      <p>Нет данных о столпах.</p>
+    }
+  </div>
+</div>

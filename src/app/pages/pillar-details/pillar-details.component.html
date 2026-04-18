@@ -1,0 +1,9 @@
+<div class="pillar-details">
+  @if (pillar$ | async; as pillar) {
+    <h1>{{ pillar.title }}</h1>
+    <p>{{ pillar.fullDescription }}</p>
+    <app-media-list [pillarId]="pillar.id"></app-media-list>
+  } @else {
+    <p>Столп не найден.</p>
+  }
+</div>
